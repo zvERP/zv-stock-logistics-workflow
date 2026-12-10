@@ -8,17 +8,15 @@
             <xpath expr="//field[@name='origin']" position="after">
                 <field
                     name="delivery_note_supplier_number"
-                    attrs="{
-                        'invisible': [('picking_type_code', '!=', 'incoming')],
-                        'readonly': [('state', 'in', ('done', 'cancel'))]
-                    }"
+                    invisible="picking_type_code != 'incoming'"
+                    readonly="state in ['done', 'cancel']"
                 />
             </xpath>
         </field>
     </record>
 
     <record id="stock_picking_tree_supplier_delivery_note" model="ir.ui.view">
-        <field name="name">stock.picking.tree.supplier.delivery.note</field>
+        <field name="name">stock.picking.list.supplier.delivery.note</field>
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.vpicktree" />
         <field name="arch" type="xml">
@@ -26,7 +24,7 @@
                 <field
                     name="delivery_note_supplier_number"
                     optional="show"
-                    attrs="{'invisible': [('picking_type_code', '!=', 'incoming')]}"
+                    invisible="picking_type_code != 'incoming'"
                 />
             </xpath>
         </field>
