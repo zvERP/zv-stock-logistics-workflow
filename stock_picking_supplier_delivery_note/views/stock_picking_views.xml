@@ -25,6 +25,7 @@
                     name="delivery_note_supplier_number"
                     optional="show"
                     invisible="picking_type_code != 'incoming'"
+                    readonly="state in ['done', 'cancel']"
                 />
             </xpath>
         </field>

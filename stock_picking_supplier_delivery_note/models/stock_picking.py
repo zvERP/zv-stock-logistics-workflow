@@ -8,10 +8,5 @@ class StockPicking(models.Model):
         string="Supplier Delivery Note Number",
         copy=False,
         index=True,
-        states={
-            "done": [("readonly", True)],
-            "cancel": [("readonly", True)],
-        },
         help="Reference printed on the physical delivery note received from the supplier.",
     )
-
